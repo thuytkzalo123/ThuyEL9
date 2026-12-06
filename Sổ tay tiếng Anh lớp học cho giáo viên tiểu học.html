@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay tiếng Anh lớp học cho giáo viên tiểu học</title>
+<style>
+:root{--bg:#e9f1f5;--paper:#fbfdfe;--ink:#1d3140;--soft:#5d7384;--line:#cfdde6;--hl:#ffe26a;--btn:#1f6f8b;--btnt:#fff;
+--sys:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--rd:14px;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b23;--paper:#16262f;--ink:#e6f0f5;--soft:#97aebd;--line:#2a4150;--hl:#8a7410;--btn:#58b6d4;--btnt:#07222d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b23;--paper:#16262f;--ink:#e6f0f5;--soft:#97aebd;--line:#2a4150;--hl:#8a7410;--btn:#58b6d4;--btnt:#07222d;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sys)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+header.top{padding:22px 4px 8px}
+h1{margin:0;font-size:clamp(26px,6vw,36px);line-height:1.15;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:var(--soft)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0}
+.bar input{width:100%;font:inherit;padding:13px 16px;border:2px solid var(--line);border-radius:var(--rd);background:var(--paper);color:var(--ink)}
+.bar input:focus{border-color:var(--btn);outline:0}
+section.g{background:var(--paper);border:1px solid var(--line);border-radius:var(--rd);margin:14px 0;overflow:hidden;border-left:8px solid hsl(var(--h) 55% 50%)}
+section.g h2{margin:0;padding:12px 16px;font-size:19px;background:hsl(var(--h) 60% 50% / .13)}
+section.g h2 span{margin-right:8px}
+.row{display:flex;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);min-height:48px}
+.row:hover,.row:focus-visible{background:hsl(var(--h) 60% 50% / .1)}
+.row .e{font-size:24px;width:32px;text-align:center;flex:none}
+.row .t{flex:1}
+.empty{padding:30px 10px;text-align:center;color:var(--soft)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--rd);margin-top:14px;padding:22px 18px 26px;border-left:8px solid hsl(var(--h) 55% 50%)}
+.crumb{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:15px}
+.pic{font-size:clamp(96px,28vw,150px);line-height:1.1;text-align:center;margin:18px 0 8px}
+.en{font-size:clamp(30px,8vw,46px);font-weight:750;line-height:1.2;text-align:center;margin:6px 0 10px}
+.en mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 4px}
+.vi{text-align:center;font-size:21px;color:var(--soft);margin:0 0 22px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button,.btn{font:inherit;font-weight:650;border:0;border-radius:12px;padding:13px 22px;min-height:48px;cursor:pointer;background:var(--btn);color:var(--btnt);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.alt,.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.on{outline:3px solid var(--hl)}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav .btn{flex:1}
+.nav .off{visibility:hidden}
+.note{text-align:center;color:var(--soft);font-size:14px;margin-top:14px}
+.vbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--rd);margin:12px 0;padding:8px 16px 14px}
+.vbox summary{cursor:pointer;font-weight:650;min-height:40px;display:flex;align-items:center}
+.vbox label{display:block;margin:12px 0 4px;color:var(--soft);font-size:15px}
+.vbox select,.vbox input[type=range]{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.vbox button{margin-top:14px}
+@media(prefers-reduced-motion:no-preference){button:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D=`#Chào hỏi và vào tiết|👋
+Chào cả lớp|Hello, class! / Good morning, class.|👋
+Hôm nay các em thế nào?|How are you today?|😊
+Mời các em ngồi xuống|Sit down, please.|🪑
+Mời các em đứng lên|Stand up, please.|🧍
+Hôm nay bạn nào vắng?|Who’s absent today?|🙋
+Hôm nay là thứ… ngày…|Today is Monday.|📅
+Chúng ta bắt đầu bài học nào|Let’s start the lesson.|🎒
+#Ổn định lớp, giữ trật tự|🤫
+Các em trật tự nào|Be quiet, please.|🤫
+Nhìn cô/thầy|Look at me.|👀
+Chú ý nghe nào|Listen. / Pay attention.|👂
+Ngồi ngay ngắn|Sit up straight.|🧘
+Không nói chuyện|Don’t talk.|🙊
+Xếp hàng|Line up.|🚶
+Đứng thành vòng tròn|Make a circle.|⭕
+#Sách vở, đồ dùng|📚
+Mở sách trang…|Open your books to page…|📖
+Đóng sách lại|Close your books.|📕
+Lấy vở ra|Take out your notebooks.|📓
+Cầm bút chì lên|Hold up your pencil.|✏️
+Cất đi|Put it away.|🗃️
+Nhặt lên|Pick it up.|🤲
+Chia sẻ với bạn|Share with your friend.|🤝
+#Luyện nghe, nói, đọc, viết|🗣️
+Nhắc lại theo cô/thầy|Repeat after me.|🗣️
+Cả lớp cùng nói|Everybody. / All together.|👥
+Nói to hơn nào|Louder, please.|📢
+Đến lượt em|It’s your turn.|👉
+Nhìn lên bảng|Look at the board.|🧑‍🏫
+Chỉ vào…|Point to…|☝️
+Đọc|Read.|🔤
+Viết|Write.|✍️
+Vẽ|Draw.|🎨
+Tô màu|Color.|🖍️
+Khoanh tròn|Circle.|🔴
+Nối|Match.|🔗
+Cùng hát nào|Let’s sing.|🎵
+Làm động tác|Do the action.|🤸
+#Tổ chức hoạt động|🎲
+Làm việc theo cặp|Work in pairs.|👫
+Làm việc theo nhóm|Work in groups.|👨‍👩‍👧‍👦
+Chia thành hai đội|Two teams, please.|🚩
+Chúng ta chơi trò chơi nào|Let’s play a game.|🎲
+Giơ tay lên|Raise your hand.|🙋
+Lên bảng|Come to the board.|🖊️
+Về chỗ|Go back to your seat.|💺
+#Hỏi và kiểm tra bài|❓
+Các em hiểu chưa?|Do you understand?|🤔
+Cái này là gì?|What’s this?|❓
+Ai biết?|Who knows?|💡
+Ai muốn thử?|Who wants to try?|🙌
+Còn bạn nào nữa không?|Anyone else?|🔎
+Em nói lại được không?|Can you say it again?|🔁
+Đúng chưa?|Is it right?|☑️
+#Khen ngợi và sửa lỗi|⭐
+Giỏi lắm!|Good job! / Well done!|👍
+Tuyệt vời!|Great! / Excellent!|🌟
+Đúng rồi|That’s right.|✔️
+Gần đúng rồi|Almost.|🤏
+Chưa đúng, thử lại nào|Try again.|🔄
+Cố gắng tốt lắm|Nice try.|💪
+Cả lớp vỗ tay nào|Let’s give a big hand.|👏
+Cảm ơn em|Thank you.|🙏
+#Kết thúc tiết|🔔
+Hết giờ rồi|Time’s up.|⏰
+Chúng ta dọn dẹp nào|Let’s clean up.|🧹
+Cất đồ vào cặp|Put your things in your bag.|🎒
+Bài tập về nhà|Homework.|🏠
+Tạm biệt, hẹn gặp lại|Goodbye. See you next time.|🌇
+Các em ra chơi được rồi|You can go now.|🏃`;
+const G=[],I=[];
+D.split("\n").forEach(l=>{if(l[0]=="#"){const[t,e]=l.slice(1).split("|");G.push({t,e,i:[]})}else{const[vi,en,e]=l.split("|");const it={vi,en,e,g:G.length-1,n:I.length};I.push(it);G[G.length-1].i.push(it)}});
+const N=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
+const H=g=>g*45+175;
+const app=document.getElementById("app");
+/* KHUNG ÂM THANH THU SẴN: AUDIO[số thứ tự câu] = "data:audio/mpeg;base64,..." (câu đầu tiên là số 0). Câu nào chưa có file sẽ dùng giọng của trình duyệt. */
+const AUDIO={};
+let SET={voice:"",rate:1};try{SET=Object.assign(SET,JSON.parse(localStorage.getItem("sotay-voice")||"{}"))}catch(e){}
+function saveSet(){try{localStorage.setItem("sotay-voice",JSON.stringify(SET))}catch(e){}}
+function voiceBox(){return `<details class="vbox"><summary>⚙️ Chọn giọng đọc</summary><label>Giọng tiếng Anh<select id="vs"></select></label><label>Tốc độ <output id="vo"></output><input id="vr" type="range" min="0.6" max="1.2" step="0.1"></label><button class="alt" id="vt" type="button">🔊 Thử giọng</button></details>`}
+function bindVoice(){
+  const s=document.getElementById("vs"),r=document.getElementById("vr"),o=document.getElementById("vo"),t=document.getElementById("vt");if(!s)return;
+  const fill=()=>{let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}
+    vs.sort((a,b)=>(/^en[-_]US/i.test(b.lang)-/^en[-_]US/i.test(a.lang))||a.name.localeCompare(b.name));
+    s.innerHTML=`<option value="">Tự động (khuyên dùng)</option>`+vs.map(v=>`<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join("");
+    s.value=SET.voice;if(s.value!==SET.voice)s.value=""};
+  fill();try{speechSynthesis.onvoiceschanged=fill}catch(e){}
+  r.value=SET.rate;o.textContent=SET.rate+"x";
+  s.onchange=()=>{SET.voice=s.value;saveSet()};
+  r.oninput=()=>{SET.rate=+r.value;o.textContent=SET.rate+"x";saveSet()};
+  t.onclick=()=>sayTTS("Good morning, class. Let’s start the lesson.",.9,t)}
+let q="";
+let CUR=null;
+function stopAll(){try{speechSynthesis.cancel()}catch(e){}if(CUR){try{CUR.pause()}catch(e){}CUR=null}}
+function say(t,r,btn,n){
+  if(AUDIO[n]){stopAll();const a=new Audio(AUDIO[n]);a.playbackRate=r<.7?.7:1;CUR=a;
+    if(btn){btn.classList.add("on");a.onended=a.onerror=()=>btn.classList.remove("on")}
+    a.play().catch(()=>sayTTS(t,r,btn));return}
+  sayTTS(t,r,btn)}
+function sayTTS(t,r,btn){
+  if(!("speechSynthesis" in window)){note("Trình duyệt này chưa có giọng đọc. Hãy thử Chrome, Edge hoặc Safari.");return}
+  try{speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t.replace(/…/g,"").replace(/ \/ /g,". "));
+  u.lang="en-US";u.rate=r*SET.rate;
+  const vs=speechSynthesis.getVoices(),v=vs.find(v=>SET.voice&&v.voiceURI===SET.voice)||vs.find(v=>/natural|google us|samantha|aria|jenny/i.test(v.name)&&/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));
+  if(v)u.voice=v;
+  if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on")}
+  speechSynthesis.speak(u)}catch(e){note("Không phát được âm thanh.")}}
+function note(m){const n=document.getElementById("note");if(n)n.textContent=m}
+function list(){
+  const k=N(q.trim());let h="",c=0;
+  G.forEach((g,gi)=>{const it=g.i.filter(x=>!k||N(x.vi).includes(k)||N(x.en).includes(k));if(!it.length)return;c+=it.length;
+    h+=`<section class="g" style="--h:${H(gi)}"><h2><span>${g.e}</span>${g.t}</h2>${it.map(x=>`<a class="row" href="#c${x.n}"><span class="e">${x.e}</span><span class="t">${x.vi}</span></a>`).join("")}</section>`});
+  document.getElementById("list").innerHTML=h||`<p class="empty">Không tìm thấy câu nào. Thử gõ từ khác nhé.</p>`}
+function toc(){
+  app.innerHTML=`<header class="top"><h1>Sổ tay tiếng Anh lớp học</h1><p class="sub">Dành cho giáo viên tiểu học. ${I.length} câu thường dùng, bấm vào câu để xem nghĩa và nghe phát âm.</p></header>
+  ${voiceBox()}<div class="bar"><input id="q" type="search" placeholder="Tìm câu, ví dụ: trật tự, xếp hàng, khen" aria-label="Tìm câu" autocomplete="off"></div><div id="list"></div>`;
+  bindVoice();const inp=document.getElementById("q");inp.value=q;inp.oninput=()=>{q=inp.value;list()};list()}
+function page(n){
+  const x=I[n],g=G[x.g];
+  const en=x.en.split(" / ").map(s=>`<mark>${s}</mark>`).join("<br>");
+  app.innerHTML=`<div class="card" style="--h:${H(x.g)}">
+  <div class="crumb"><span>${g.e} ${g.t}</span><span>${n+1}/${I.length}</span></div>
+  <div class="pic" aria-hidden="true">${x.e}</div>
+  <div class="en" lang="en">${en}</div><p class="vi">${x.vi}</p>
+  <div class="acts"><button id="p1">🔊 Nghe</button><button id="p2" class="alt">🐢 Nghe chậm</button></div></div>
+  <div class="nav"><a class="btn alt ${n?"":"off"}" href="#c${n-1}">‹ Câu trước</a><a class="btn alt" href="#muc-luc">Mục lục</a><a class="btn alt ${n<I.length-1?"":"off"}" href="#c${n+1}">Câu sau ›</a></div>
+  ${voiceBox()}<p class="note" id="note">Gợi ý: dùng phím ← → để chuyển câu</p>`;
+  bindVoice();const a=document.getElementById("p1"),b=document.getElementById("p2");
+  a.onclick=()=>say(x.en,.9,a,n);b.onclick=()=>say(x.en,.5,b,n);window.scrollTo(0,0)}
+function route(){
+  stopAll();
+  const m=/^#c(\d+)$/.exec(location.hash);
+  if(m&&I[+m[1]])page(+m[1]);else{toc()}}
+window.addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{const m=/^#c(\d+)$/.exec(location.hash);if(!m||e.target.tagName=="INPUT")return;const n=+m[1];
+  if(e.key=="ArrowRight"&&n<I.length-1)location.hash="c"+(n+1);if(e.key=="ArrowLeft"&&n>0)location.hash="c"+(n-1)});
+try{speechSynthesis.getVoices()}catch(e){}
+route();
+</script>
+</body>
+</html>
